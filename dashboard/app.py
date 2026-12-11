@@ -35,6 +35,7 @@ from src.config import (
     COL_SOLAR,
     COL_TOTAL_GEN,
 )
+from dashboard.technical_analysis import render_technical_model_analysis_tab
 
 # Page Configuration
 st.set_page_config(
@@ -990,6 +991,15 @@ def load_comparison_data():
 
 
 @st.cache_data
+def load_comparison_json():
+    json_path = RESULTS_DIR / "model_comparison.json"
+    if not json_path.exists():
+        return None
+    with open(json_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@st.cache_data
 def load_dashboard_cache():
     cache_path = RESULTS_DIR / "dashboard_forecast_cache.json"
     if not cache_path.exists():
@@ -1001,6 +1011,7 @@ def load_dashboard_cache():
 # Data Loading
 df_grid = load_clean_data()
 df_comp = load_comparison_data()
+comp_json = load_comparison_json()
 cache_data = load_dashboard_cache()
 
 # Sidebar Setup
@@ -1029,6 +1040,7 @@ with st.sidebar:
             "⚡ 24-Hour Forward Forecast",
             "🏆 Model Benchmark Comparison",
             "🎯 Peak Demand Analysis",
+            "🔬 Technical Model Analysis",
         ],
         index=0,
     )
@@ -1351,3 +1363,14 @@ elif menu == "🎯 Peak Demand Analysis":
     if (FIGURES_DIR / "08_peak_demand_analysis.png").exists():
         with st.container(border=True):
             st.image(str(FIGURES_DIR / "08_peak_demand_analysis.png"), width="stretch")
+
+
+# TAB 6: Technical Model Analysis
+elif menu == "🔬 Technical Model Analysis":
+    render_technical_model_analysis_tab(
+        df_comp=df_comp,
+        comp_json=comp_json,
+        cache_data=cache_data,
+        render_banner_fn=render_section_banner,
+        render_kpi_fn=render_kpi_card,
+    )
