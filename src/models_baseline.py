@@ -19,7 +19,7 @@ from sklearn.linear_model import Ridge
 from sklearn.ensemble import RandomForestRegressor
 import xgboost as xgb
 
-from src.config import MODELS_DIR, RESULTS_DIR
+from src.config import MODELS_DIR, RESULTS_DIR, COL_TIMESTAMP, COL_DEMAND
 from src.features import create_forecasting_dataset, split_chronological_data
 from src.evaluate import calculate_metrics, analyze_peak_demand_errors
 
@@ -27,30 +27,76 @@ from src.evaluate import calculate_metrics, analyze_peak_demand_errors
 class SeasonalNaiveForecaster:
     """
     Seasonal Naive Baseline forecaster for direct 24-hour horizon.
-    Predicts horizon h in 1..24 using historical demand from lag (24 - h) or weekly lag.
+    Predicts horizon h in 1..24 using historical demand from (t + h - lag_period).
     """
     def __init__(self, lag_period: int = 24):
+        if lag_period < 24:
+            raise ValueError(f"lag_period must be >= 24 for a 24h horizon, got {lag_period}.")
         self.lag_period = lag_period
 
     def predict(self, df_raw_with_lags: pd.DataFrame, mask: pd.Series) -> np.ndarray:
         """
-        Extracts diurnal naive predictions from precomputed lags.
+        Extracts diurnal naive predictions using exact historical timestamps or lag columns.
         For horizon h in 1..24 at origin t:
         If lag_period == 24: prediction is Demand(t + h - 24) = Demand(t - (24 - h)).
         For example:
         h=1  -> lag 23h (Demand at t-23)
+        h=2  -> lag 22h (Demand at t-22)
+        ...
         h=24 -> lag 0h  (Demand at t)
         """
         preds = []
         subset = df_raw_with_lags.loc[mask]
+        if subset.empty:
+            return np.empty((0, 24), dtype=float)
+
+        has_ts_and_demand = (
+            COL_TIMESTAMP in df_raw_with_lags.columns
+            and COL_DEMAND in df_raw_with_lags.columns
+        )
+
+        demand_by_ts = None
+        origin_ts = None
+        if has_ts_and_demand:
+            ts_all = pd.to_datetime(df_raw_with_lags[COL_TIMESTAMP])
+            if ts_all.duplicated().any():
+                raise ValueError("Duplicate timestamps detected in input DataFrame.")
+            demand_by_ts = pd.Series(
+                df_raw_with_lags[COL_DEMAND].to_numpy(dtype=float),
+                index=ts_all,
+            )
+            origin_ts = pd.to_datetime(subset[COL_TIMESTAMP])
+
         for h in range(1, 25):
             lag_needed = self.lag_period - h
+            if lag_needed < 0:
+                raise ValueError(
+                    f"Horizon h={h} with lag_period={self.lag_period} requires future demand (lag {lag_needed}h)."
+                )
             col_name = f"demand_lag_{lag_needed}h"
-            if col_name in subset.columns:
-                preds.append(subset[col_name].values)
+
+            if has_ts_and_demand:
+                lookup_ts = origin_ts - pd.Timedelta(hours=lag_needed)
+                col_vals = demand_by_ts.reindex(lookup_ts).to_numpy(dtype=float)
+                if np.isnan(col_vals).any() and col_name in subset.columns:
+                    missing_mask = np.isnan(col_vals)
+                    col_vals[missing_mask] = subset[col_name].to_numpy(dtype=float)[missing_mask]
+            elif col_name in subset.columns:
+                col_vals = subset[col_name].to_numpy(dtype=float)
+            elif COL_DEMAND in df_raw_with_lags.columns:
+                col_vals = df_raw_with_lags[COL_DEMAND].shift(lag_needed).loc[mask].to_numpy(dtype=float)
             else:
-                # Fallback to closest available lag
-                preds.append(subset["demand_lag_0h"].values)
+                raise KeyError(
+                    f"Missing required column '{col_name}' and '{COL_DEMAND}' for horizon h={h}."
+                )
+
+            if np.isnan(col_vals).any():
+                raise ValueError(
+                    f"Missing historical demand values for horizon h={h} (lag {lag_needed}h); "
+                    "refusing to substitute demand_lag_0h."
+                )
+            preds.append(col_vals)
+
         return np.column_stack(preds)
 
 
