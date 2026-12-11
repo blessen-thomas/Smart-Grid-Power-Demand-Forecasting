@@ -1,99 +1,127 @@
 {
     "Seasonal_Naive_24h": {
         "val_metrics": {
-            "MAE_MW": 22699.0,
-            "RMSE_MW": 29708.53,
-            "MAPE_percent": 12.075,
-            "R2_score": -0.726
+            "MAE_MW": 5376.96,
+            "RMSE_MW": 8753.18,
+            "MAPE_percent": 2.83,
+            "R2_score": 0.8484
         },
         "val_peak": {
-            "Peak_Demand_MAE_MW": 31010.39,
-            "Peak_Demand_Bias_MW": -30382.55,
-            "Peak_Timing_MAE_Hours": 6.99
+            "Peak_Demand_MAE_MW": 5490.3,
+            "Peak_Demand_Bias_MW": -1092.68,
+            "Peak_Timing_MAE_Hours": 1.61
         },
         "test_metrics": {
-            "MAE_MW": 10832.86,
-            "RMSE_MW": 13836.39,
-            "MAPE_percent": 5.411,
-            "R2_score": -0.0192
+            "MAE_MW": 6674.92,
+            "RMSE_MW": 9529.05,
+            "MAPE_percent": 3.369,
+            "R2_score": 0.5183
         },
         "test_peak": {
-            "Peak_Demand_MAE_MW": 13892.42,
-            "Peak_Demand_Bias_MW": -13272.7,
-            "Peak_Timing_MAE_Hours": 8.91
-        }
+            "Peak_Demand_MAE_MW": 6022.88,
+            "Peak_Demand_Bias_MW": -3175.74,
+            "Peak_Timing_MAE_Hours": 5.27
+        },
+        "eval_offset": 23,
+        "val_samples": 2137,
+        "test_samples": 1993,
+        "val_start": "2025-01-01T23:00:00.000000",
+        "val_end": "2025-03-31T23:00:00.000000",
+        "test_start": "2025-04-01T23:00:00.000000",
+        "test_end": "2025-06-23T23:00:00.000000"
     },
     "Ridge_Linear_Regression": {
         "val_metrics": {
-            "MAE_MW": 7678.12,
-            "RMSE_MW": 10608.86,
-            "MAPE_percent": 4.03,
-            "R2_score": 0.7799
+            "MAE_MW": 7662.92,
+            "RMSE_MW": 10602.09,
+            "MAPE_percent": 4.015,
+            "R2_score": 0.7775
         },
         "val_peak": {
-            "Peak_Demand_MAE_MW": 11979.98,
-            "Peak_Demand_Bias_MW": -11069.22,
+            "Peak_Demand_MAE_MW": 11973.53,
+            "Peak_Demand_Bias_MW": -11055.11,
             "Peak_Timing_MAE_Hours": 2.32
         },
         "test_metrics": {
-            "MAE_MW": 7046.84,
-            "RMSE_MW": 9651.78,
-            "MAPE_percent": 3.527,
-            "R2_score": 0.5041
+            "MAE_MW": 7077.67,
+            "RMSE_MW": 9688.56,
+            "MAPE_percent": 3.542,
+            "R2_score": 0.5021
         },
         "test_peak": {
-            "Peak_Demand_MAE_MW": 8057.52,
-            "Peak_Demand_Bias_MW": -6773.4,
-            "Peak_Timing_MAE_Hours": 5.47
-        }
+            "Peak_Demand_MAE_MW": 8112.21,
+            "Peak_Demand_Bias_MW": -6842.26,
+            "Peak_Timing_MAE_Hours": 5.51
+        },
+        "eval_offset": 23,
+        "val_samples": 2137,
+        "test_samples": 1993,
+        "val_start": "2025-01-01T23:00:00.000000",
+        "val_end": "2025-03-31T23:00:00.000000",
+        "test_start": "2025-04-01T23:00:00.000000",
+        "test_end": "2025-06-23T23:00:00.000000"
     },
     "Random_Forest": {
         "val_metrics": {
-            "MAE_MW": 9685.68,
-            "RMSE_MW": 13065.16,
-            "MAPE_percent": 5.091,
-            "R2_score": 0.6662
+            "MAE_MW": 9733.07,
+            "RMSE_MW": 13120.17,
+            "MAPE_percent": 5.112,
+            "R2_score": 0.6593
         },
         "val_peak": {
-            "Peak_Demand_MAE_MW": 12642.91,
-            "Peak_Demand_Bias_MW": -12320.44,
-            "Peak_Timing_MAE_Hours": 3.79
+            "Peak_Demand_MAE_MW": 12750.86,
+            "Peak_Demand_Bias_MW": -12429.15,
+            "Peak_Timing_MAE_Hours": 3.83
         },
         "test_metrics": {
-            "MAE_MW": 5888.08,
-            "RMSE_MW": 8032.59,
-            "MAPE_percent": 2.952,
-            "R2_score": 0.6565
+            "MAE_MW": 5912.98,
+            "RMSE_MW": 8064.91,
+            "MAPE_percent": 2.964,
+            "R2_score": 0.655
         },
         "test_peak": {
-            "Peak_Demand_MAE_MW": 6996.44,
-            "Peak_Demand_Bias_MW": -6274.13,
-            "Peak_Timing_MAE_Hours": 4.95
-        }
+            "Peak_Demand_MAE_MW": 7020.78,
+            "Peak_Demand_Bias_MW": -6290.14,
+            "Peak_Timing_MAE_Hours": 4.98
+        },
+        "eval_offset": 23,
+        "val_samples": 2137,
+        "test_samples": 1993,
+        "val_start": "2025-01-01T23:00:00.000000",
+        "val_end": "2025-03-31T23:00:00.000000",
+        "test_start": "2025-04-01T23:00:00.000000",
+        "test_end": "2025-06-23T23:00:00.000000"
     },
     "XGBoost": {
         "val_metrics": {
-            "MAE_MW": 6931.85,
-            "RMSE_MW": 9469.93,
-            "MAPE_percent": 3.571,
-            "R2_score": 0.8246
+            "MAE_MW": 6951.87,
+            "RMSE_MW": 9499.91,
+            "MAPE_percent": 3.576,
+            "R2_score": 0.8214
         },
         "val_peak": {
-            "Peak_Demand_MAE_MW": 10388.59,
-            "Peak_Demand_Bias_MW": -9979.35,
-            "Peak_Timing_MAE_Hours": 2.56
+            "Peak_Demand_MAE_MW": 10488.98,
+            "Peak_Demand_Bias_MW": -10079.62,
+            "Peak_Timing_MAE_Hours": 2.58
         },
         "test_metrics": {
-            "MAE_MW": 5371.01,
-            "RMSE_MW": 7459.84,
-            "MAPE_percent": 2.7,
-            "R2_score": 0.7037
+            "MAE_MW": 5380.04,
+            "RMSE_MW": 7477.81,
+            "MAPE_percent": 2.704,
+            "R2_score": 0.7034
         },
         "test_peak": {
-            "Peak_Demand_MAE_MW": 6126.43,
-            "Peak_Demand_Bias_MW": -5101.24,
+            "Peak_Demand_MAE_MW": 6163.35,
+            "Peak_Demand_Bias_MW": -5128.19,
             "Peak_Timing_MAE_Hours": 4.72
-        }
+        },
+        "eval_offset": 23,
+        "val_samples": 2137,
+        "test_samples": 1993,
+        "val_start": "2025-01-01T23:00:00.000000",
+        "val_end": "2025-03-31T23:00:00.000000",
+        "test_start": "2025-04-01T23:00:00.000000",
+        "test_end": "2025-06-23T23:00:00.000000"
     },
     "LSTM": {
         "val_metrics": {
@@ -118,6 +146,12 @@
             "Peak_Demand_Bias_MW": -12268.16,
             "Peak_Timing_MAE_Hours": 6.54
         },
-        "eval_offset": 23
+        "eval_offset": 23,
+        "val_samples": 2137,
+        "test_samples": 1993,
+        "val_start": "2025-01-01T23:00:00.000000",
+        "val_end": "2025-03-31T23:00:00.000000",
+        "test_start": "2025-04-01T23:00:00.000000",
+        "test_end": "2025-06-23T23:00:00.000000"
     }
 }
